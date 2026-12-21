@@ -1,6 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { db, rawUsers, shopItems, shopOrders, payouts, usersWithTokens } from '$lib/server/db';
-import { eq, sql } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import type { Actions, ServerLoad } from '@sveltejs/kit';
 
 export const load: ServerLoad = async ({ locals }) => {
@@ -19,42 +19,6 @@ export const load: ServerLoad = async ({ locals }) => {
 };
 
 export const actions: Actions = {
-	executeQuery: async ({ request, locals }) => {
-		if (!locals.user?.isAdmin) {
-			return fail(403, { error: 'Unauthorized' });
-		}
-
-		const formData = await request.formData();
-		const query = formData.get('query') as string;
-
-		if (!query || !query.trim()) {
-			return fail(400, { error: 'Query is required' });
-		}
-
-		try {
-			// Execute the raw SQL query
-			const result = await db.execute(sql.raw(query));
-
-			return {
-				success: true,
-				message: 'Query executed successfully',
-				queryResult: {
-					data: result.rows || result,
-					rowCount: result.rowCount
-				}
-			};
-		} catch (error: any) {
-			console.error('SQL Query Error:', error);
-			return {
-				success: false,
-				error: 'SQL execution failed',
-				queryResult: {
-					error: error.message || 'Unknown database error'
-				}
-			};
-		}
-	},
-
 	manageUser: async ({ request, locals }) => {
 		if (!locals.user?.isAdmin) {
 			return fail(403, { error: 'Unauthorized' });

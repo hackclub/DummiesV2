@@ -44,7 +44,7 @@ const slackMiddleware: Handle = async ({ event, resolve }) => {
 			return resolve(event);
 		}
 		event.locals.user = user;
-	} catch {
+	} catch (err) {
 		console.error('Error loading user from DB in slackMiddleware:', err);
 		event.cookies.delete('_boba_mahad_says_hi_session', { path: '/' });
 		return resolve(event);

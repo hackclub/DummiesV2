@@ -4,7 +4,13 @@ import { db } from '$lib/server/db';
 import { shopItems, shopOrders, usersWithTokens } from '$lib/server/db/schema';
 import { eq, sql } from 'drizzle-orm';
 
+const SHOP_OPEN = false;
+
 export const POST: RequestHandler = async ({ request, locals }) => {
+	if (!SHOP_OPEN) {
+		return json({ error: 'The shop is closed' }, { status: 403 });
+	}
+
 	try {
 		const { shopItemId } = await request.json();
 
