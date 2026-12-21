@@ -3,7 +3,7 @@ run npm install
 update the DATABASE_URL And staff at .env
 run npx drizzle-kit push
 
-update src/lib/server/db/index.ts to 
+update src/lib/server/db/index.ts to
 import { config } from 'dotenv';
 
 // Load environment variables from .env file

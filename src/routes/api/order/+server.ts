@@ -2,7 +2,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { db } from '$lib/server/db';
 import { shopItems, shopOrders, usersWithTokens } from '$lib/server/db/schema';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	try {
@@ -26,42 +26,45 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 		const item = shopItem[0];
 
-		// Get user's current token balance
-		const userWithTokens = await db
-			.select()
-			.from(usersWithTokens)
-			.where(eq(usersWithTokens.slackId, userId))
-			.limit(1);
-		if (!userWithTokens.length) {
-			return json({ error: 'User not found' }, { status: 404 });
-		}
+		const result = await db.transaction(async (tx) => {
+			// serialize orders per user so two requests can't spend the same tokens
+			await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${userId}))`);
 
-		const user = userWithTokens[0];
+			const [user] = await tx
+				.select()
+				.from(usersWithTokens)
+				.where(eq(usersWithTokens.slackId, userId))
+				.limit(1);
+			if (!user) {
+				return { error: json({ error: 'User not found' }, { status: 404 }) };
+			}
 
-		// Check if user has enough tokens
-		if (user.tokens < item.price) {
-			return json(
-				{
-					error: 'Insufficient tokens',
-					required: item.price,
-					available: user.tokens
-				},
-				{ status: 400 }
-			);
-		}
+			if (user.tokens < item.price) {
+				return {
+					error: json(
+						{
+							error: 'Insufficient tokens',
+							required: item.price,
+							available: user.tokens
+						},
+						{ status: 400 }
+					)
+				};
+			}
 
-		const remainingTokens = user.tokens - item.price;
-
-		// Create the order
-		const newOrder = await db
-			.insert(shopOrders)
-			.values({
-				shopItemId: item.id,
-				priceAtOrder: item.price,
-				userId: userId,
-				status: 'pending'
-			})
-			.returning();
+			const newOrder = await tx
+				.insert(shopOrders)
+				.values({
+					shopItemId: item.id,
+					priceAtOrder: item.price,
+					userId: userId,
+					status: 'pending'
+				})
+				.returning();
+			return { newOrder, remainingTokens: user.tokens - item.price };
+		});
+		if (result.error) return result.error;
+		const { newOrder, remainingTokens } = result;
 
 		return json({
 			success: true,

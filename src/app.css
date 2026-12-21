@@ -126,7 +126,9 @@
 	}
 
 	.motion-pop {
-		transition: transform 180ms ease, box-shadow 180ms ease;
+		transition:
+			transform 180ms ease,
+			box-shadow 180ms ease;
 	}
 
 	.motion-pop:hover {

@@ -34,7 +34,7 @@ export const actions: Actions = {
 		try {
 			// Execute the raw SQL query
 			const result = await db.execute(sql.raw(query));
-			
+
 			return {
 				success: true,
 				message: 'Query executed successfully',
@@ -72,13 +72,17 @@ export const actions: Actions = {
 			switch (action) {
 				case 'toggleAdmin':
 					// Get current user status
-					const [currentUser] = await db.select().from(rawUsers).where(eq(rawUsers.slackId, userId));
+					const [currentUser] = await db
+						.select()
+						.from(rawUsers)
+						.where(eq(rawUsers.slackId, userId));
 					if (!currentUser) {
 						return fail(404, { error: 'User not found' });
 					}
 
 					// Toggle admin status
-					await db.update(rawUsers)
+					await db
+						.update(rawUsers)
 						.set({ isAdmin: !currentUser.isAdmin })
 						.where(eq(rawUsers.slackId, userId));
 

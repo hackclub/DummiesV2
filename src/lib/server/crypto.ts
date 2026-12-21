@@ -15,7 +15,7 @@ class SymmetricEncryption {
 			['deriveBits', 'deriveKey']
 		);
 
-		const salt: Uint8Array = encoder.encode('symmetric-encryption-salt');
+		const salt = encoder.encode('symmetric-encryption-salt');
 
 		return await crypto.subtle.deriveKey(
 			{
@@ -42,7 +42,7 @@ class SymmetricEncryption {
 
 			const encoder: TextEncoder = new TextEncoder();
 			const key: CryptoKey = await this.deriveKey(password);
-			const iv: Uint8Array = crypto.getRandomValues(new Uint8Array(this.ivLength));
+			const iv = crypto.getRandomValues(new Uint8Array(this.ivLength));
 
 			const encryptedData: ArrayBuffer = await crypto.subtle.encrypt(
 				{
@@ -53,7 +53,7 @@ class SymmetricEncryption {
 				encoder.encode(plaintext)
 			);
 
-			const combined: Uint8Array = new Uint8Array(iv.length + encryptedData.byteLength);
+			const combined = new Uint8Array(iv.length + encryptedData.byteLength);
 			combined.set(iv);
 			combined.set(new Uint8Array(encryptedData), iv.length);
 
@@ -72,14 +72,14 @@ class SymmetricEncryption {
 				throw new Error('Invalid input: password must be a non-empty string');
 			}
 
-			let combined: Uint8Array;
+			let combined: Uint8Array<ArrayBuffer>;
 			try {
 				const binaryString: string = atob(encryptedData);
 				combined = new Uint8Array(binaryString.length);
 				for (let i: number = 0; i < binaryString.length; i++) {
 					combined[i] = binaryString.charCodeAt(i);
 				}
-			} catch (error: any) {
+			} catch {
 				throw new Error('Invalid encrypted data format: not valid base64');
 			}
 
@@ -87,8 +87,8 @@ class SymmetricEncryption {
 				throw new Error('Invalid encrypted data: data too short');
 			}
 
-			const iv: Uint8Array = combined.slice(0, this.ivLength);
-			const encrypted: Uint8Array = combined.slice(this.ivLength);
+			const iv = combined.slice(0, this.ivLength);
+			const encrypted = combined.slice(this.ivLength);
 
 			const key: CryptoKey = await this.deriveKey(password);
 

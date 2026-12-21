@@ -4,21 +4,22 @@ import { config } from 'dotenv';
 
 try {
 	config({ path: '.env.local' });
-} catch (e) {
+} catch {
 	// ignore
 }
 try {
 	config();
-} catch (e) {
+} catch {
 	// ignore
 }
 
-import { drizzle } from 'drizzle-orm/node-postgres';
+import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
 import * as schema from './schema';
 
 export let pool: Pool | undefined;
-export let db: any | undefined;
+// undefined without a DB url, typed as set since every caller needs one
+export let db: NodePgDatabase<typeof schema> = undefined!;
 
 // Do not log raw environment variable values to avoid leaking secrets in logs.
 // Log only which source is being used.
@@ -39,7 +40,7 @@ const chooseLocal = (url?: string) => {
 	try {
 		const parsed = new URL(url);
 		return parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1';
-	} catch (e) {
+	} catch {
 		return false;
 	}
 };
@@ -47,13 +48,15 @@ const chooseLocal = (url?: string) => {
 // If a LOCAL_DATABASE_URL points at localhost, prefer it in development.
 const dbUrl = chooseLocal(process.env.LOCAL_DATABASE_URL)
 	? process.env.LOCAL_DATABASE_URL
-	: process.env.DATABASE_URL ?? undefined;
+	: (process.env.DATABASE_URL ?? undefined);
 
 if (dbUrl) {
 	pool = new Pool({ connectionString: dbUrl });
 	db = drizzle(pool, { schema });
 } else {
-	console.warn('No suitable DATABASE_URL found. Skipping DB initialization — exports `db` and `pool` will be undefined.');
+	console.warn(
+		'No suitable DATABASE_URL found. Skipping DB initialization — exports `db` and `pool` will be undefined.'
+	);
 }
 
 export * from './schema';

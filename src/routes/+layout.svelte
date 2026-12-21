@@ -38,22 +38,17 @@
 					</div>
 				</div>
 				<div class="flex items-center gap-3">
-					<a href="/" class="boba-action motion-pop text-sm md:text-base">
-						Home
-					</a>
-					<a href="/shop" class="boba-action motion-pop text-sm md:text-base">
-						Shop
-					</a>
-					<a href="/orders" class="boba-action motion-pop text-sm md:text-base">
-						Orders
-					</a>
-					<a href="https://forms.hackclub.com/dummies" class="boba-action motion-pop text-sm md:text-base">
+					<a href="/" class="boba-action motion-pop text-sm md:text-base"> Home </a>
+					<a href="/shop" class="boba-action motion-pop text-sm md:text-base"> Shop </a>
+					<a href="/orders" class="boba-action motion-pop text-sm md:text-base"> Orders </a>
+					<a
+						href="https://forms.hackclub.com/dummies"
+						class="boba-action motion-pop text-sm md:text-base"
+					>
 						Submit
 					</a>
 					{#if data.user.isAdmin}
-						<a href="/admin" class="boba-action motion-pop text-sm md:text-base">
-							Admin
-						</a>
+						<a href="/admin" class="boba-action motion-pop text-sm md:text-base"> Admin </a>
 					{/if}
 				</div>
 			</div>

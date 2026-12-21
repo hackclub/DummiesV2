@@ -1,30 +1,28 @@
 import { sequence } from '@sveltejs/kit/hooks';
 import { db, usersWithTokens } from '$lib/server/db';
-import { redirect, type Handle } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
-import { env as publicEnv } from '$env/dynamic/public';
+import { redirect } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 import { symmetric } from '$lib/server/crypto';
 import { eq } from 'drizzle-orm';
 
 const slackMiddleware: Handle = async ({ event, resolve }) => {
-	// Might not have the record yet 
-	if (event.url.toString().includes('slack-callback')) return resolve(event);
-	if (event.url.toString().includes('/api/uploadthing')) return resolve(event);
-	if (event.url.toString().includes('/api/db')) return resolve(event);
-	
+	// Might not have the record yet
+	if (event.url.pathname === '/api/slack-callback') return resolve(event);
+	if (event.url.pathname === '/api/uploadthing') return resolve(event);
+
 	const start = performance.now();
 	const sessionCookie = event.cookies.get('_boba_mahad_says_hi_session');
-		if (!sessionCookie) return resolve(event);
+	if (!sessionCookie) return resolve(event);
 
-		let slackId: string | undefined;
-		try {
-			slackId = await symmetric.decrypt(sessionCookie, env.SESSIONS_SECRET!);
-			if (!slackId) throw new Error('Empty slackId');
-		} catch (err) {
-			// Hi mahad lol
-			event.cookies.delete('_boba_mahad_says_hi_session', { path: '/' });
-			return resolve(event);
-		}
+	let slackId: string | undefined;
+	try {
+		slackId = await symmetric.decrypt(sessionCookie, process.env.SESSIONS_SECRET!);
+		if (!slackId) throw new Error('Empty slackId');
+	} catch {
+		// Hi mahad lol
+		event.cookies.delete('_boba_mahad_says_hi_session', { path: '/' });
+		return resolve(event);
+	}
 
 	// Attempt to load the user from the DB, sometimes this fails bc the user isnt created yet
 	// In this case just remove the cookie and continue as unauthenticated
@@ -46,7 +44,7 @@ const slackMiddleware: Handle = async ({ event, resolve }) => {
 			return resolve(event);
 		}
 		event.locals.user = user;
-	} catch (err) {
+	} catch {
 		console.error('Error loading user from DB in slackMiddleware:', err);
 		event.cookies.delete('_boba_mahad_says_hi_session', { path: '/' });
 		return resolve(event);
@@ -57,15 +55,24 @@ const slackMiddleware: Handle = async ({ event, resolve }) => {
 };
 
 const redirectMiddleware: Handle = async ({ event, resolve }) => {
-	// Allow uploadthing API through without redirect
-	if (event.url.toString().includes('/api/uploadthing')) return resolve(event);
-	// Allow database API through without redirect
-	if (event.url.toString().includes('/api/db')) return resolve(event);
+	// uploadthing callbacks come from their servers, the upload route checks admin itself
+	if (event.url.pathname === '/api/uploadthing') return resolve(event);
 
 	// some points like the landing page should not force login
-	const publicPaths = new Set(['/','/landing','/index','/rsvp','/rsvp/','/api/slack-callback','/api/authorize','/robots.txt','/sitemap.xml']);
+	const publicPaths = new Set([
+		'/',
+		'/landing',
+		'/index',
+		'/rsvp',
+		'/rsvp/',
+		'/api/slack-callback',
+		'/api/authorize',
+		'/robots.txt',
+		'/sitemap.xml'
+	]);
 	// also allow assets without sign in
-	if (event.url.pathname.startsWith('/static') || event.url.pathname.startsWith('/assets')) return resolve(event);
+	if (event.url.pathname.startsWith('/static') || event.url.pathname.startsWith('/assets'))
+		return resolve(event);
 
 	// If the request is for a public path, just resolve and render the page
 	if (publicPaths.has(event.url.pathname)) return resolve(event);
@@ -74,8 +81,10 @@ const redirectMiddleware: Handle = async ({ event, resolve }) => {
 	if (!event.locals.user) {
 		// Force HTTPS for the redirect URI
 		const redirectUri = process.env.ORIGIN || event.url.origin.replace('http://', 'https://');
-		const authorizeUrl = `https://hackclub.slack.com/oauth/v2/authorize?scope=&user_scope=openid%2Cprofile%2Cemail&redirect_uri=${redirectUri}/api/slack-callback&client_id=${publicEnv.PUBLIC_SLACK_CLIENT_ID}`;
-		return redirect(302, authorizeUrl);
+		const authorizeUrl = `https://hackclub.slack.com/oauth/v2/authorize?scope=&user_scope=openid%2Cprofile%2Cemail&redirect_uri=${redirectUri}/api/slack-callback&client_id=${process.env.PUBLIC_SLACK_CLIENT_ID}`;
+		return redirect(302, authorizeUrl, {
+			external: ['https://hackclub.slack.com', 'https://slack.com']
+		});
 	}
 
 	// Bonk non admins back to home if they try to access admin pages

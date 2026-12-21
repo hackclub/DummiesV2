@@ -1,8 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { invalidateAll } from '$app/navigation';
 	import { getName } from 'country-list';
 
@@ -464,9 +463,9 @@
 			<div class="mt-4 grid grid-cols-1 gap-4 border-t pt-4 md:grid-cols-2 lg:grid-cols-4">
 				<!-- Customer Filter -->
 				<div class="relative">
-					<label for="customer-filter" class="mb-1 block text-sm font-medium text-gray-700"
-						>Customer</label
-					>
+					<label for="customer-filter" class="mb-1 block text-sm font-medium text-gray-700">
+						Customer
+					</label>
 					<div class="relative" bind:this={customerComboboxRef}>
 						<input
 							id="customer-filter"
@@ -566,9 +565,9 @@
 
 				<!-- Country Filter -->
 				<div>
-					<label for="country-filter" class="mb-1 block text-sm font-medium text-gray-700"
-						>Country</label
-					>
+					<label for="country-filter" class="mb-1 block text-sm font-medium text-gray-700">
+						Country
+					</label>
 					<select
 						id="country-filter"
 						bind:value={countryFilter}
@@ -590,9 +589,9 @@
 
 				<!-- YSWS DB Status Filter -->
 				<div>
-					<label for="ysws-filter" class="mb-1 block text-sm font-medium text-gray-700"
-						>YSWS DB Status</label
-					>
+					<label for="ysws-filter" class="mb-1 block text-sm font-medium text-gray-700">
+						YSWS DB Status
+					</label>
 					<select
 						id="ysws-filter"
 						bind:value={yswsDbFilter}
@@ -607,9 +606,9 @@
 
 				<!-- Date Range -->
 				<div>
-					<label for="start-date" class="mb-1 block text-sm font-medium text-gray-700"
-						>Start Date</label
-					>
+					<label for="start-date" class="mb-1 block text-sm font-medium text-gray-700">
+						Start Date
+					</label>
 					<input
 						id="start-date"
 						type="date"
@@ -620,8 +619,9 @@
 				</div>
 
 				<div>
-					<label for="end-date" class="mb-1 block text-sm font-medium text-gray-700">End Date</label
-					>
+					<label for="end-date" class="mb-1 block text-sm font-medium text-gray-700">
+						End Date
+					</label>
 					<input
 						id="end-date"
 						type="date"
@@ -633,9 +633,9 @@
 
 				<!-- Price Range -->
 				<div>
-					<label for="min-price" class="mb-1 block text-sm font-medium text-gray-700"
-						>Min Price</label
-					>
+					<label for="min-price" class="mb-1 block text-sm font-medium text-gray-700">
+						Min Price
+					</label>
 					<input
 						id="min-price"
 						type="number"
@@ -648,9 +648,9 @@
 				</div>
 
 				<div>
-					<label for="max-price" class="mb-1 block text-sm font-medium text-gray-700"
-						>Max Price</label
-					>
+					<label for="max-price" class="mb-1 block text-sm font-medium text-gray-700">
+						Max Price
+					</label>
 					<input
 						id="max-price"
 						type="number"
@@ -968,8 +968,7 @@
 						placeholder="Enter a note about this order decision..."
 						rows="4"
 						class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-						autofocus
-					></textarea>
+						autofocus></textarea>
 				</div>
 
 				<div class="flex justify-end space-x-3">

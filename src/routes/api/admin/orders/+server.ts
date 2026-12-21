@@ -9,7 +9,7 @@ async function getEmailFromSlackId(userId: string): Promise<string | null> {
 	try {
 		const slack = new WebClient(process.env.SLACK_BOT_TOKEN);
 		const result = await slack.users.info({
-			user: userId,
+			user: userId
 		});
 
 		if (result.ok && result.user) {
@@ -50,7 +50,7 @@ export const PATCH: RequestHandler = async ({ request, locals }) => {
 		}
 
 		// Update the order
-		const updateData: { status: string; memo?: string } = { status };
+		const updateData: { status: 'fulfilled' | 'rejected'; memo?: string } = { status };
 		if (memo !== undefined) {
 			updateData.memo = memo;
 		}
@@ -71,21 +71,22 @@ export const PATCH: RequestHandler = async ({ request, locals }) => {
 				.select()
 				.from(shopItems)
 				.where(eq(shopItems.id, updatedOrder[0].shopItemId));
-			const res = await fetch("https://app.loops.so/api/v1/transactional", {
+			const res = await fetch('https://app.loops.so/api/v1/transactional', {
 				method: 'POST',
 				headers: {
-					Authorization: `Bearer ${process.env.LOOPS_API_KEY}`,
+					Authorization: `Bearer ${process.env.LOOPS_API_KEY}`
 				},
 				body: JSON.stringify({
-					transactionalId: status === "fulfilled" ? "cmge904kq3fil070i2582g0yx" : "cmge93a9544ogzf0ijfkx26y3",
+					transactionalId:
+						status === 'fulfilled' ? 'cmge904kq3fil070i2582g0yx' : 'cmge93a9544ogzf0ijfkx26y3',
 					email,
 					dataVariables: {
 						itemName: shopItem.name,
 						orderId: updatedOrder[0].id.slice(0, 8),
-						memo: memo || 'Unknown reason.',
+						memo: memo || 'Unknown reason.'
 					}
 				})
-			})
+			});
 			if (!res.ok) {
 				console.error('Failed to send email notification:', await res.text());
 			}

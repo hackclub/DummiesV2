@@ -25,7 +25,9 @@
 				class="boba-panel-tight animate-bubble motion-pop flex h-full flex-col gap-4 sm:gap-5"
 				style:animation-delay={`${index * 0.08}s`}
 			>
-				<div class="relative overflow-hidden rounded-2xl bg-[#f8e2c1] p-4 shadow-[0_12px_26px_rgba(65,35,20,0.13)]">
+				<div
+					class="relative overflow-hidden rounded-2xl bg-[#f8e2c1] p-4 shadow-[0_12px_26px_rgba(65,35,20,0.13)]"
+				>
 					<div class="absolute inset-x-6 -top-6 h-12 rounded-full bg-[#f1c696] opacity-40"></div>
 					<img
 						src={item.imageUrl}
@@ -45,7 +47,9 @@
 					<span class="boba-badge text-xs uppercase tracking-[0.14em]">{item.type}</span>
 				</div>
 				{#if item.hcbMids && item.hcbMids.length > 0}
-					<div class="rounded-2xl bg-[rgba(242,214,172,0.4)] px-4 py-2 text-xs font-medium text-stone-600">
+					<div
+						class="rounded-2xl bg-[rgba(242,214,172,0.4)] px-4 py-2 text-xs font-medium text-stone-600"
+					>
 						MIDs: {item.hcbMids.join(', ')}
 					</div>
 				{/if}

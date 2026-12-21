@@ -29,7 +29,6 @@
 </script>
 
 <div class="flex flex-col gap-10">
-
 	{#if orders.length > 0}
 		<h2 class="text-3xl font-bold text-stone-900">Your orders</h2>
 	{/if}
@@ -43,7 +42,9 @@
 		{:else}
 			<div class="overflow-x-auto">
 				<table class="min-w-full divide-y divide-[#ead2b2]">
-					<thead class="bg-[rgba(242,214,172,0.35)] text-left uppercase tracking-wide text-xs text-stone-600">
+					<thead
+						class="bg-[rgba(242,214,172,0.35)] text-left uppercase tracking-wide text-xs text-stone-600"
+					>
 						<tr>
 							<th class="px-6 py-3">Order</th>
 							<th class="px-6 py-3">Item</th>
@@ -97,7 +98,8 @@
 								<tr class="bg-[rgba(244,213,178,0.35)]">
 									<td colspan="5" class="px-6 py-3">
 										<div class="text-sm text-stone-600 italic">
-											<span class="font-medium text-stone-700">Note:</span> {order.memo}
+											<span class="font-medium text-stone-700">Note:</span>
+											{order.memo}
 										</div>
 									</td>
 								</tr>
@@ -110,7 +112,10 @@
 	</section>
 
 	<section class="grid grid-cols-1 gap-6 md:grid-cols-3">
-		<div class="boba-panel-tight flex items-center gap-4 animate-bubble" style:animation-delay="0.05s">
+		<div
+			class="boba-panel-tight flex items-center gap-4 animate-bubble"
+			style:animation-delay="0.05s"
+		>
 			<div class="text-3xl">📦</div>
 			<div>
 				<div class="text-2xl font-semibold text-stone-900">
@@ -119,7 +124,10 @@
 				<div class="text-sm text-stone-600">Pending Orders</div>
 			</div>
 		</div>
-		<div class="boba-panel-tight flex items-center gap-4 animate-bubble" style:animation-delay="0.1s">
+		<div
+			class="boba-panel-tight flex items-center gap-4 animate-bubble"
+			style:animation-delay="0.1s"
+		>
 			<div class="text-3xl">✅</div>
 			<div>
 				<div class="text-2xl font-semibold text-emerald-600">
@@ -128,7 +136,10 @@
 				<div class="text-sm text-stone-600">Fulfilled Orders</div>
 			</div>
 		</div>
-		<div class="boba-panel-tight flex items-center gap-4 animate-bubble" style:animation-delay="0.15s">
+		<div
+			class="boba-panel-tight flex items-center gap-4 animate-bubble"
+			style:animation-delay="0.15s"
+		>
 			<div class="text-3xl">❌</div>
 			<div>
 				<div class="text-2xl font-semibold text-rose-600">

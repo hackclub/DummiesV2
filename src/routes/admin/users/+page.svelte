@@ -82,9 +82,7 @@
 <div class="flex flex-col gap-10">
 	<section class="boba-panel animate-bubble flex flex-wrap items-center justify-between gap-6">
 		<h1 class="text-3xl font-semibold text-stone-900">User Management</h1>
-		<a href="/admin" class="boba-action motion-pop text-sm md:text-base">
-			Back to Admin
-		</a>
+		<a href="/admin" class="boba-action motion-pop text-sm md:text-base"> Back to Admin </a>
 	</section>
 
 	<section class="boba-panel-tight animate-bubble overflow-hidden">
@@ -94,7 +92,9 @@
 		<div class="px-2 py-4 sm:px-6">
 			<div class="overflow-x-auto">
 				<table class="min-w-full divide-y divide-[#ead2b2]">
-					<thead class="bg-[rgba(242,214,172,0.35)] text-left uppercase tracking-wide text-xs text-stone-600">
+					<thead
+						class="bg-[rgba(242,214,172,0.35)] text-left uppercase tracking-wide text-xs text-stone-600"
+					>
 						<tr>
 							<th class="px-6 py-3">User</th>
 							<th class="px-6 py-3">Tokens</th>
@@ -130,7 +130,8 @@
 									{/if}
 								</td>
 								<td class="px-6 py-4 text-sm font-medium whitespace-nowrap text-stone-800">
-									{user.orderCount} {user.orderCount === 1 ? 'order' : 'orders'}
+									{user.orderCount}
+									{user.orderCount === 1 ? 'order' : 'orders'}
 								</td>
 								<td class="px-6 py-4 text-sm font-semibold whitespace-nowrap">
 									<button
@@ -145,7 +146,9 @@
 								{@const ordersState = userOrders[user.slackId]}
 								<tr class="bg-[rgba(244,213,178,0.25)]">
 									<td colspan="5" class="px-6 py-4">
-										<div class="space-y-3 rounded-2xl border border-[#ead2b2] bg-[rgba(255,255,255,0.6)] p-4">
+										<div
+											class="space-y-3 rounded-2xl border border-[#ead2b2] bg-[rgba(255,255,255,0.6)] p-4"
+										>
 											<h4 class="text-sm font-semibold uppercase tracking-wider text-stone-700">
 												Order History
 											</h4>
@@ -156,9 +159,13 @@
 													<p class="text-red-600">{ordersState.error}</p>
 												{:else if ordersState?.data && ordersState.data.length > 0}
 													{#each ordersState.data as order}
-														<div class="boba-panel-tight flex flex-col gap-3 bg-[rgba(255,255,255,0.85)] p-4">
+														<div
+															class="boba-panel-tight flex flex-col gap-3 bg-[rgba(255,255,255,0.85)] p-4"
+														>
 															<div class="flex flex-wrap items-center justify-between gap-3">
-																<div class="flex items-center gap-3 text-sm font-medium text-stone-900">
+																<div
+																	class="flex items-center gap-3 text-sm font-medium text-stone-900"
+																>
 																	{order.itemName ?? 'Unknown item'}
 																	{#if order.itemType}
 																		<span class="boba-badge text-[10px] uppercase tracking-[0.2em]">
@@ -171,7 +178,9 @@
 																	<span>tokens</span>
 																</span>
 															</div>
-															<div class="flex flex-wrap items-center justify-between gap-3 text-xs text-stone-600">
+															<div
+																class="flex flex-wrap items-center justify-between gap-3 text-xs text-stone-600"
+															>
 																<span
 																	class="inline-flex items-center rounded-full px-3 py-1 font-semibold
 																	{order.status === 'fulfilled'
@@ -204,32 +213,47 @@
 	</section>
 
 	<section class="grid grid-cols-1 gap-6 sm:grid-cols-3">
-		<div class="boba-panel-tight flex items-center gap-4 animate-bubble" style:animation-delay="0.05s">
+		<div
+			class="boba-panel-tight flex items-center gap-4 animate-bubble"
+			style:animation-delay="0.05s"
+		>
 			<div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#f2d6ac] text-xl">
 				👥
 			</div>
 			<div>
-				<div class="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">Total Users</div>
+				<div class="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
+					Total Users
+				</div>
 				<div class="text-xl font-semibold text-stone-900">{users.length}</div>
 			</div>
 		</div>
-		<div class="boba-panel-tight flex items-center gap-4 animate-bubble" style:animation-delay="0.1s">
+		<div
+			class="boba-panel-tight flex items-center gap-4 animate-bubble"
+			style:animation-delay="0.1s"
+		>
 			<div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#f1c696] text-xl">
 				🪙
 			</div>
 			<div>
-				<div class="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">Total Tokens</div>
+				<div class="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
+					Total Tokens
+				</div>
 				<div class="text-xl font-semibold text-stone-900">
 					{users.reduce((sum, user) => sum + Number(user.tokens), 0)}
 				</div>
 			</div>
 		</div>
-		<div class="boba-panel-tight flex items-center gap-4 animate-bubble" style:animation-delay="0.15s">
+		<div
+			class="boba-panel-tight flex items-center gap-4 animate-bubble"
+			style:animation-delay="0.15s"
+		>
 			<div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#f7c978] text-xl">
 				📦
 			</div>
 			<div>
-				<div class="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">Total Orders</div>
+				<div class="text-xs font-semibold uppercase tracking-[0.18em] text-stone-500">
+					Total Orders
+				</div>
 				<div class="text-xl font-semibold text-stone-900">{totalOrders}</div>
 			</div>
 		</div>

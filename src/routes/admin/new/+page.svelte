@@ -15,15 +15,15 @@
 			// clear image url since it doesn't seem to be cleared automatically
 			imageUrl = '';
 			toast.success('Item created successfully!', {
-				duration: 3000,
+				duration: 3000
 			});
 		}
 		if (form?.error) {
 			toast.error(`Error: ${form.error}`, {
-				duration: 5000,
+				duration: 5000
 			});
 		}
-	})
+	});
 
 	const uploader = createUploader('imageUploader', {
 		onClientUploadComplete: (res) => {
@@ -92,7 +92,7 @@
 				id="usd-cost"
 				name="usd-cost"
 				min="1"
-				value={form && 'usd-cost' in form ? form['usd-cost']	 || '' : ''}
+				value={form && 'usd-cost' in form ? form['usd-cost'] || '' : ''}
 				required
 				class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
 			/>
@@ -107,21 +107,22 @@
 				class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"
 			>
 				<option value="">Select type...</option>
-				<option value="hcb" selected={form && 'type' in form ? form.type === 'hcb' : false}
-					>HCB</option
-				>
+				<option value="hcb" selected={form && 'type' in form ? form.type === 'hcb' : false}>
+					HCB
+				</option>
 				<option
 					value="third_party"
 					selected={form && 'type' in form ? form.type === 'third_party' : false}
-					>Third Party</option
 				>
+					Third Party
+				</option>
 			</select>
 		</div>
 
 		<div>
-			<label for="hcbMids" class="block text-sm font-medium"
-				>HCB MIDs (comma-separated, optional)</label
-			>
+			<label for="hcbMids" class="block text-sm font-medium">
+				HCB MIDs (comma-separated, optional)
+			</label>
 			<input
 				type="text"
 				id="hcbMids"

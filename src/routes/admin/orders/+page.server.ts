@@ -136,9 +136,13 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 
 	const uniqueCustomers = [
 		...new Set(allOrders.map((o) => o.userDisplayName || o.userSlackId).filter(Boolean))
-	].sort();
-	const uniqueItems = [...new Set(allOrders.map((o) => o.itemName).filter(Boolean))].sort();
-	const uniqueCountries = [...new Set(allOrders.map((o) => o.userCountry).filter(Boolean))].sort();
+	].sort((a, b) => a.localeCompare(b));
+	const uniqueItems = [...new Set(allOrders.map((o) => o.itemName).filter(Boolean))].sort((a, b) =>
+		a!.localeCompare(b!)
+	);
+	const uniqueCountries = [...new Set(allOrders.map((o) => o.userCountry).filter(Boolean))].sort(
+		(a, b) => a!.localeCompare(b!)
+	);
 	const priceRange = {
 		min: Math.min(...allOrders.map((o) => o.priceAtOrder)),
 		max: Math.max(...allOrders.map((o) => o.priceAtOrder))

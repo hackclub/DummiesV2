@@ -60,7 +60,9 @@
 	class="boba-panel-tight motion-pop animate-bubble flex h-full flex-col gap-5 sm:gap-6"
 	style:animation-delay={`${appearanceDelay}s`}
 >
-	<div class="relative overflow-hidden rounded-2xl bg-[#f9e4c5] p-4 shadow-[0_12px_24px_rgba(91,53,34,0.12)]">
+	<div
+		class="relative overflow-hidden rounded-2xl bg-[#f9e4c5] p-4 shadow-[0_12px_24px_rgba(91,53,34,0.12)]"
+	>
 		<div class="absolute -left-6 -top-6 h-16 w-16 rounded-full bg-[#f7c978] opacity-60"></div>
 		<div class="absolute -right-4 top-8 h-12 w-12 rounded-full bg-[#f1b986] opacity-50"></div>
 		<img

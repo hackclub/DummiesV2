@@ -1,24 +1,12 @@
+import adapter from '@sveltejs/adapter-node';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 
-export default defineConfig(({ mode }) => {
-    const env = loadEnv(mode, process.cwd(), '');
-    
-    return {
-        plugins: [tailwindcss(), sveltekit()],
-        server: {
-            headers: {
-                'Access-Control-Allow-Origin': '*'
-            },      
-            port: 36889,
-            host: '0.0.0.0', // Listen on all interfaces for Nest
-            allowedHosts: [
-                'localhost',
-                '127.0.0.1',
-                'dummies.hackclub.com',
-                'dummies.peleg2210.hackclub.app'
-            ]
-        }
-    };
+export default defineConfig({
+	plugins: [tailwindcss(), sveltekit({ adapter: adapter(), alias: { $lib: 'src/lib' } })],
+	server: {
+		port: 36889,
+		allowedHosts: ['localhost', '127.0.0.1']
+	}
 });

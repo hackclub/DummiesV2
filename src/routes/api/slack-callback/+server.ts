@@ -1,5 +1,4 @@
-import { env as publicEnv } from '$env/dynamic/public';
-import { env } from '$env/dynamic/private';
+import { dev } from '$app/env';
 import { db, rawUsers } from '$lib/server/db';
 import { json, redirect } from '@sveltejs/kit';
 import { symmetric } from '$lib/server/crypto';
@@ -32,10 +31,11 @@ function parseJwt(slackIdToken: string) {
 }
 
 export async function GET({ url, cookies }: RequestEvent) {
-	if (url.hostname === 'localhost') {
+	if (dev && url.hostname === 'localhost') {
 		// Automatically validate with account 'Bort Fargler' (my goat)
 		const slackId = 'bort-the-fargler';
-		const avatarUrl = 'https://hc-cdn.hel1.your-objectstorage.com/s/v3/e8d16351d675aef80e76a8ed86f7ac609e38c679_image.png';
+		const avatarUrl =
+			'https://hc-cdn.hel1.your-objectstorage.com/s/v3/e8d16351d675aef80e76a8ed86f7ac609e38c679_image.png';
 		const displayName = 'Bort Fargler';
 
 		await db
@@ -54,10 +54,14 @@ export async function GET({ url, cookies }: RequestEvent) {
 				}
 			});
 
-		cookies.set('_boba_mahad_says_hi_session', await symmetric.encrypt(slackId, env.SESSIONS_SECRET!), {
-			path: '/',
-			maxAge: 60 * 60 * 24 * 90 // 90 days in seconds
-		});
+		cookies.set(
+			'_boba_mahad_says_hi_session',
+			await symmetric.encrypt(slackId, process.env.SESSIONS_SECRET!),
+			{
+				path: '/',
+				maxAge: 60 * 60 * 24 * 90 // 90 days in seconds
+			}
+		);
 
 		throw redirect(301, '/');
 	}
@@ -70,13 +74,12 @@ export async function GET({ url, cookies }: RequestEvent) {
 
 	const exchangeUrl = new URL('https://slack.com/api/openid.connect.token');
 	const exchangeSearchParams = exchangeUrl.searchParams;
-	exchangeSearchParams.append('client_id', publicEnv.PUBLIC_SLACK_CLIENT_ID!);
-	exchangeSearchParams.append('client_secret', env.SLACK_CLIENT_SECRET!);
+	exchangeSearchParams.append('client_id', process.env.PUBLIC_SLACK_CLIENT_ID!);
+	exchangeSearchParams.append('client_secret', process.env.SLACK_CLIENT_SECRET!);
 	exchangeSearchParams.append('code', code);
-	
+
 	// Force HTTPS for the redirect URI
 	const redirectUri = process.env.ORIGIN || url.origin.replace('http://', 'https://');
-	console.log(`${redirectUri}/api/slack-callback`);
 	exchangeSearchParams.append('redirect_uri', `${redirectUri}/api/slack-callback`);
 
 	const oidcResponse = await fetch(exchangeUrl, { method: 'POST' });
@@ -125,10 +128,14 @@ export async function GET({ url, cookies }: RequestEvent) {
 			}
 		});
 
-	cookies.set('_boba_mahad_says_hi_session', await symmetric.encrypt(slackId, env.SESSIONS_SECRET!), {
-		path: '/',
-		maxAge: 60 * 60 * 24 * 90 // 90 days in seconds
-	});
+	cookies.set(
+		'_boba_mahad_says_hi_session',
+		await symmetric.encrypt(slackId, process.env.SESSIONS_SECRET!),
+		{
+			path: '/',
+			maxAge: 60 * 60 * 24 * 90 // 90 days in seconds
+		}
+	);
 
 	throw redirect(301, '/');
 }
